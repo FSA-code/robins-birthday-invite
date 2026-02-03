@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robin Turns 29 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #f5f1e6, #fff7e0);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 420px;
+    min-height: 580px;
+    background: #fff5e0;
+    border-radius: 20px;
+    text-align: center;
+    padding: 20px 30px 30px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+button {
+    padding: 14px 26px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.primary {
+    background: #9b59b6;
+    color: white;
+}
+
+.secondary {
+    background: #d1b3ff;
+}
+
+.fade {
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Countdown */
+.countdown {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #6a1b9a;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.time-box {
+    background: #e8d6f4;
+    border-radius: 10px;
+    padding: 6px 8px;
+    min-width: 50px;
+}
+
+.time-box span { display: block; font-size: 16px; }
+.time-box small { font-size: 10px; }
+
+/* Floating dots */
+.dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-600px); opacity: 0; }
+}
+
+/* RSVP animation */
+.rsvp-animate {
+    animation: rsvpFade 0.8s ease forwards;
+}
+
+@keyframes rsvpFade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pulsing words with slight delay for "BANG" */
+.pulseSubtle {
+    display: inline-block;
+    animation: pulse 1.2s ease-in-out infinite alternate;
+    margin-right: 15px; /* space before BANG */
+}
+
+.pulseBang {
+    display: inline-block;
+    animation: pulse 1.2s ease-in-out infinite alternate;
+    animation-delay: 0.3s; /* slight lead by subtle */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* Buttons */
+.rsvp-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.save-btn-wrapper {
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="card fade" id="card">
+    <h1>Real Quick😏</h1>
+    <p>
+        Let’s get rid of the posers...<br><br>
+        Are you Friend or Family?<br>
+    </p>
+    <div class="rsvp-buttons">
+        <button class="primary" onclick="friend()">Friend</button>
+        <button class="secondary" onclick="family()">Family</button>
+    </div>
+</div>
+
+<script>
+const card = document.getElementById("card");
+
+function friend() {
+    card.innerHTML = `
+        <h1>Rate yourself higher! 😌</h1>
+        <p>
+            If you're here<br><br>
+            You ARE fam!
+        </p>
+        <div class="rsvp-buttons">
+            <button class="primary" onclick="details()">I am Family! ❤️</button>
+        </div>
+    `;
+}
+
+function family() {
+    card.innerHTML = `
+        <h1>Very presumptuous of you… 😏</h1>
+        <p>
+            But I like the confidence.<br><br>
+            Own it!
+        </p>
+        <div class="rsvp-buttons">
+            <button class="primary" onclick="details()">I am Family! ❤️</button>
+        </div>
+    `;
+}
+
+function details() {
+    card.innerHTML = `
+        <h1>Robin Turns 29 🎂</h1>
+        <p>
+            Finishing the decade<br>
+            with a <i class="pulseSubtle" style="color:#b19cd9;">subtle</i> 
+            <b class="pulseBang" style="color:#9b59b6;">BANG</b>!
+        </p>
+
+        <div class="countdown">
+            Countdown to the Celebration 🎉
+            <div class="timer">
+                <div class="time-box"><span id="days">0</span><small>Days</small></div>
+                <div class="time-box"><span id="hours">0</span><small>Hrs</small></div>
+                <div class="time-box"><span id="minutes">0</span><small>Min</small></div>
+                <div class="time-box"><span id="seconds">0</span><small>Sec</small></div>
+            </div>
+        </div>
+
+        <p style="margin-top:20px;">
+            📅 <strong>Saturday, 28 Feb 2026</strong><br><br>
+            🏠 <strong>My Place</strong><br>
+            You know where 😉<br><br>
+            🎶 Chilled vibes · 🥃 Remembering Our 20s
+        </p>
+
+        <p><strong>Let's Make It Out The Website!</strong> 🤍</p>
+
+        <div class="save-btn-wrapper">
+            <button class="primary" onclick="saveToCalendar()">📅 Save to Calendar</button>
+        </div>
+
+        <div class="rsvp-buttons">
+            <button class="secondary" onclick="rsvp('yes')">I’m In 😌</button>
+            <button class="secondary" onclick="rsvp('no')">I'm Not Family 😢</button>
+        </div>
+
+        <p id="rsvpMsg" class="rsvp-animate" style="margin-top:15px; font-weight:bold;"></p>
+    `;
+
+    startCountdown();
+}
+
+function startCountdown() {
+    const eventDate = new Date("2026-02-28T00:00:00").getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = eventDate - now;
+        if (diff < 0) return;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+}
+
+function rsvp(response) {
+    const msg = document.getElementById("rsvpMsg");
+    msg.classList.remove("rsvp-animate");
+    void msg.offsetWidth;
+    msg.classList.add("rsvp-animate");
+    msg.style.fontWeight = "bold";
+    msg.style.fontSize = "17px";
+    msg.style.textShadow = "1px 1px 2px rgba(0,0,0,0.2)";
+
+    if (response === "yes") {
+        msg.innerText = "Say less 😌🥃 Can’t wait to see you!";
+        msg.style.color = "#6a1b9a";
+    } else {
+        msg.innerText = "All love still 🤍 Even if you don't rate me...";
+        msg.style.color = "#555";
+    }
+}
+
+function saveToCalendar() {
+    const icsContent = `
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:Robin Turns 29 🎉
+DTSTART:20260228T120000
+DTEND:20260228T235900
+DESCRIPTION:Chilled vibes · Good company · New beginnings
+LOCATION:Robin's Place
+END:VEVENT
+END:VCALENDAR
+    `.trim();
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Robin_Turns_29.ics";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+setInterval(() => {
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    const colors = ["#9b59b6", "#d1b3ff", "#ffe6b3", "#fff5e0"];
+    dot.style.background = colors[Math.floor(Math.random()*colors.length)];
+    dot.style.left = Math.random() * window.innerWidth + "px";
+    dot.style.bottom = "0px";
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 6000);
+}, 400);
+</script>
+</body>
+</html>
